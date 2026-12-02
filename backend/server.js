@@ -9,12 +9,22 @@ import businessProfileRouter from "./routes/businessProfileRouter.js";
 import aiInvoiceRouter from "./routes/aiInvoiceRouter.js";
 
 const app = express();
-const port = 4000;
+const port = Number(process.env.PORT) || 4000;
+const allowedOrigins = new Set(
+  (process.env.FRONTEND_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+);
 
-// MIDDLEAWARE
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.has(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Origin is not allowed by CORS"));
+    },
     credentials: true,
   }),
 );
@@ -37,5 +47,5 @@ app.get("/", (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Server Started on http://localhost:${port}`);
+  console.log(`Server started on port ${port}`);
 });

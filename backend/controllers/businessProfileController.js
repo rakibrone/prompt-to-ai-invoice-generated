@@ -1,6 +1,5 @@
 import BusinessProfile from "../models/businessProfileModel.js";
-
-const API_BASE = 'http://localhost:4000';
+import { uploadedFileUrl } from "../utils/uploadUrls.js";
 
 // file to url
 
@@ -12,9 +11,9 @@ function uploadedFilesToUrls(req) {
   const stampArr = req.files.stampName || req.files.stamp || [];
   const sigArr = req.files.signatureNameMeta || req.files.signature || [];
 
-  if (logoArr[0]) urls.logoUrl = `${API_BASE}/uploads/${logoArr[0].filename}`;
-  if (stampArr[0]) urls.stampUrl = `${API_BASE}/uploads/${stampArr[0].filename}`;
-  if (sigArr[0]) urls.signatureUrl = `${API_BASE}/uploads/${sigArr[0].filename}`;
+  if (logoArr[0]) urls.logoUrl = uploadedFileUrl(logoArr[0]);
+  if (stampArr[0]) urls.stampUrl = uploadedFileUrl(stampArr[0]);
+  if (sigArr[0]) urls.signatureUrl = uploadedFileUrl(sigArr[0]);
 
   return urls;
 }

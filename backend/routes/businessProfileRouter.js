@@ -1,6 +1,5 @@
 import express from 'express';
 import multer from 'multer';
-import path from 'path'
 
 import { requireAuth } from '../middleware/requireAuth.js';
 import { createBusinessProfile, getMyBusinessProfile, updateBusinessProfile } from '../controllers/businessProfileController.js';
@@ -10,20 +9,10 @@ const businessProfileRouter = express.Router();
 businessProfileRouter.use(requireAuth);
 
 
-// multer setup
-const storage = multer.diskStorage({
-    destination: (req, file, cb) =>{
-        cb(null,path.join(process.cwd(),"uploads"));
-    },
-    filename:(req, file, cb)=>{
-       const unique = Date.now() + "-" + Math.round(Math.random() * 1e9);
-       const ext = path.extname(file.originalname);
-       cb(null, `business-${unique}${ext}`);
-    },
-    
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 1024 * 1024 },
 });
-
-const upload = multer({storage});
 
 // create
 businessProfileRouter.post(

@@ -1,7 +1,14 @@
 import mongoose from "mongoose";
 
 const MONGODB_URI =
-  process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/PromptToInvoice";
+  process.env.MONGODB_URI ||
+  (process.env.NODE_ENV === "production"
+    ? ""
+    : "mongodb://127.0.0.1:27017/PromptToInvoice");
+
+if (!MONGODB_URI) {
+  throw new Error("MONGODB_URI must be set in production");
+}
 
 export const connectDB = async () => {
   try {

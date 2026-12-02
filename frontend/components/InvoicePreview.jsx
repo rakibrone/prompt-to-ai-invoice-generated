@@ -5,8 +5,8 @@ import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { invoicePreviewStyles } from "@/assets/dummyStyles";
 import { getNavState, setNavState } from "@/lib/navState";
+import { API_BASE } from "@/lib/api";
 
-const API_BASE = "http://localhost:4000";
 const PROFILE_ENDPOINT = `${API_BASE}/api/businessProfile/me`;
 const INVOICE_ENDPOINT = (id) => `${API_BASE}/api/invoices/${id}`;
 

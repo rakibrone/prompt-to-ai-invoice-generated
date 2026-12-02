@@ -1,8 +1,6 @@
 import mongoose from "mongoose";
 import Invoice from "../models/invoiceModel.js";
-import path from "path";
-
-const API_BASE = "http://localhost:4000";
+import { uploadedFileUrl } from "../utils/uploadUrls.js";
 
 function computeTotals(items = [], taxPercent = 0) {
   const safe = Array.isArray(items) ? items.filter(Boolean) : [];
@@ -51,11 +49,8 @@ function uploadedFilesToUrls(req) {
   Object.keys(mapping).forEach((field) => {
     const arr = req.files[field];
     if (Array.isArray(arr) && arr[0]) {
-      const filename =
-        arr[0].filename || (arr[0].path && path.basename(arr[0].path));
-      if (filename) {
-        urls[mapping[field]] = `${API_BASE}/uploads/${filename}`;
-      }
+      const url = uploadedFileUrl(arr[0]);
+      if (url) urls[mapping[field]] = url;
     }
   });
 

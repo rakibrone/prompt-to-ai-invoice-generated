@@ -10,10 +10,9 @@ import {
   createInvoiceIconColors,
   createInvoiceCustomStyles,
 } from "@/assets/dummyStyles";
+import { API_BASE } from "@/lib/api";
 
 /* ---------- API BASE ---------- */
-const API_BASE = "http://localhost:4000";
-
 /* ---------- storage helpers (unchanged) ---------- */
 /* ----------------- frontend-only: normalize image URLs ----------------- */
 function resolveImageUrl(url) {

@@ -9,8 +9,7 @@ import {
   Trash2 as DeleteIcon,
   RotateCcw as ResetIcon,
 } from "lucide-react";
-
-const API_BASE = "http://localhost:4000";
+import { API_BASE } from "@/lib/api";
 
 const DEFAULT_META = {
   businessName: "",

@@ -1,6 +1,14 @@
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = process.env.JWT_SECRET || "dev-insecure-secret-change-me";
+const JWT_SECRET =
+  process.env.JWT_SECRET ||
+  (process.env.NODE_ENV === "production"
+    ? ""
+    : "dev-insecure-secret-change-me");
+
+if (!JWT_SECRET) {
+  throw new Error("JWT_SECRET must be set in production");
+}
 
 // Verifies the "Authorization: Bearer <token>" header and attaches
 // req.userId / req.userEmail for downstream handlers.

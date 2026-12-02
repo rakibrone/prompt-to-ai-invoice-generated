@@ -1,6 +1,6 @@
 # 🚀 PromptToInvoice
 
-AI-Powered Invoice Generator for US/Europe Market with Clerk Authentication and Google Gemini AI.
+AI-powered invoice generator with a Next.js frontend, Express API, MongoDB, and Google Gemini AI.
 
 ## 📋 Features
 
@@ -15,15 +15,13 @@ AI-Powered Invoice Generator for US/Europe Market with Clerk Authentication and 
 ## 🛠️ Tech Stack
 
 **Frontend:**
-- React + Vite
+- Next.js + React
 - Tailwind CSS
-- Clerk (Authentication)
-- React Router
+- JWT authentication
 
 **Backend:**
 - Node.js + Express
 - MongoDB + Mongoose
-- Clerk (Auth validation)
 - Google Gemini AI
 
 ## 🚀 Quick Start
@@ -64,17 +62,9 @@ npm run dev
 Create `backend/.env`:
 
 ```env
-# Clerk Authentication
-CLERK_PUBLISHABLE_KEY=pk_test_your_key_here
-CLERK_SECRET_KEY=sk_test_your_secret_here
-
-# Google Gemini AI
+JWT_SECRET=replace_with_a_long_random_secret
 GEMINI_API_KEY=your_gemini_key_here
-
-# MongoDB Database
 MONGODB_URI=your_mongodb_connection_string
-
-# Frontend URL (for CORS)
 FRONTEND_URL=http://localhost:5173
 ```
 
@@ -83,29 +73,20 @@ FRONTEND_URL=http://localhost:5173
 Create `frontend/.env`:
 
 ```env
-# Clerk Authentication
-VITE_CLERK_PUBLISHABLE_KEY=pk_test_your_key_here
+NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
 ```
 
-## 🔑 Getting API Keys
+## 🌐 Deploying the full app
 
-### **Clerk (Authentication):**
-1. Go to https://clerk.com
-2. Sign up and create application
-3. Copy Publishable Key and Secret Key
-4. Add to `.env` files
+GitHub Pages cannot run the Express API or MongoDB. For a live full-stack deployment, use the included `render.yaml` for the backend and deploy the `frontend` directory as a Next.js project on Vercel.
 
-### **Google Gemini (AI):**
-1. Go to https://aistudio.google.com
-2. Sign in with Google account
-3. Click "Get API key"
-4. Copy key and add to `backend/.env`
+1. Create a MongoDB Atlas database and allow connections from the Render service.
+2. In Render, create a Blueprint from this repository. Set `MONGODB_URI`, `GEMINI_API_KEY`, and `FRONTEND_URL`; Render generates `JWT_SECRET`.
+3. In Vercel, import this repository and set the project root to `frontend`.
+4. Set Vercel's `NEXT_PUBLIC_API_BASE_URL` to the Render API URL, then deploy.
+5. Set Render's `FRONTEND_URL` to the Vercel site URL and redeploy the API.
 
-### **MongoDB (Database):**
-1. Go to https://mongodb.com/cloud/atlas
-2. Create free cluster
-3. Get connection string
-4. Add to `backend/.env`
+Keep API keys and database credentials in the hosting providers' environment-variable settings, never in the repository. The Render free service may sleep when idle.
 
 ## 📦 Available Scripts
 
